@@ -43,11 +43,11 @@ export class PreviewManager implements vscode.Disposable {
     this.outputChannel.appendLine(`CLI path: ${cliPath}`);
 
     const cwd = path.dirname(filePath);
-    const child = spawn("node", [cliPath, "preview", filePath, "--port", String(port)], {
-      stdio: ["ignore", "pipe", "pipe"],
-      cwd,
-      env: { ...process.env },
-    });
+    const args = ["preview", filePath, "--port", String(port)];
+    const isJsFile = cliPath.endsWith(".js");
+    const child = isJsFile
+      ? spawn("node", [cliPath, ...args], { stdio: ["ignore", "pipe", "pipe"], cwd, env: { ...process.env } })
+      : spawn(cliPath, args, { stdio: ["ignore", "pipe", "pipe"], cwd, env: { ...process.env }, shell: true });
 
     // Capture stderr early so error messages are available on fast exit
     const stderrChunks: string[] = [];
