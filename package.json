@@ -2,7 +2,7 @@
   "name": "canvaskit-preview",
   "displayName": "CanvasKit Preview",
   "description": "Live preview, node tree explorer, and color decorations for .canvas.json design files",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "tekalu1",
   "license": "MIT",
   "repository": {
@@ -17,7 +17,9 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Visualization"],
+  "categories": [
+    "Visualization"
+  ],
   "activationEvents": [
     "onCommand:canvaskit.openPreview",
     "onCommand:canvaskit.openPreviewToSide",
